@@ -37,8 +37,10 @@ async def parse_file_metadata(filepath: Path) -> Tuple[str, str, List[Tuple[str,
     for row in table.find_all("tr"):
         cols = row.find_all("td")
         if len(cols) == 2:
-            for tag in cols[0].find_all(["a", "img"]): tag.decompose()
-            for tag in cols[1].find_all(["a", "img"]): tag.decompose()
+            for tag in cols[0].find_all(["a", "img"]):
+                tag.decompose()
+            for tag in cols[1].find_all(["a", "img"]):
+                tag.decompose()
             key = cols[0].get_text(strip=True)
             value = cols[1].get_text(strip=True)
             if key and value and "Binary data" not in value:

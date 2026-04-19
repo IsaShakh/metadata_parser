@@ -3,7 +3,6 @@ import shutil
 import json
 from pathlib import Path
 from datetime import datetime, timezone
-from typing import List
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.parsed_file import ParsedFileCreate, ParsedFileRead
@@ -54,5 +53,5 @@ async def handle_file_parsing(uploaded_file, db: AsyncSession) -> ParsedFileRead
     finally:
         try:
             temp_path.unlink()
-        except:
+        except Exception:
             pass
